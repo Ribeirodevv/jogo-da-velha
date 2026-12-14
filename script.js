@@ -1,6 +1,6 @@
 /**
  * Jogo da Velha — lógica, placar e inteligência artificial.
- * O computador usa Minimax com poda alfa-beta e prefere vitórias rápidas.
+ * A IA oferece níveis Fácil, Médio e Difícil (Minimax com poda alfa-beta).
  */
 
 const boardEl = document.getElementById('board');
@@ -10,6 +10,8 @@ const turnEl = document.getElementById('turn');
 const btn1p = document.getElementById('btn1p');
 const btn2p = document.getElementById('btn2p');
 const btnReset = document.getElementById('btnReset');
+const difficultyControl = document.getElementById('difficultyControl');
+const difficultySelect = document.getElementById('difficulty');
 const btnNewGame = document.getElementById('btnNewGame');
 const scoreXEl = document.getElementById('scoreX');
 const scoreOEl = document.getElementById('scoreO');
@@ -27,6 +29,7 @@ let board = Array(9).fill('');
 let currentPlayer = 'X';
 let gameOver = false;
 let mode = '1p';
+let difficulty = 'medium';
 let round = 1;
 
 // Cada nova partida invalida qualquer jogada do computador que esteja aguardando.
@@ -79,6 +82,7 @@ function updateModeLabels() {
   btn1p.setAttribute('aria-pressed', String(isSinglePlayer));
   btn2p.setAttribute('aria-pressed', String(!isSinglePlayer));
   scoreOLabel.textContent = isSinglePlayer ? 'Computador O' : 'Jogador O';
+  difficultyControl.hidden = !isSinglePlayer;
 }
 
 /** Trata somente cliques em casas válidas e livres. */
@@ -196,12 +200,39 @@ function minimax(state, depth, isMaximizing, alpha, beta) {
   return best;
 }
 
-/** Escolhe a melhor jogada possível para O; a IA não perde com jogo perfeito. */
+/** Encontra uma jogada imediata para o símbolo informado, se existir. */
+function findImmediateMove(player) {
+  return getEmptyCells(board).find((index) => {
+    board[index] = player;
+    const wins = Boolean(checkWin(board, player));
+    board[index] = '';
+    return wins;
+  });
+}
+
+/**
+ * Fácil: aleatória. Médio: vence ou bloqueia ameaças imediatas.
+ * Difícil: Minimax completo com poda alfa-beta.
+ */
 function computerMove() {
   if (gameOver || currentPlayer !== 'O' || mode !== '1p') return;
 
   const available = getEmptyCells(board);
   if (available.length === 0) return;
+
+  if (difficulty === 'easy') {
+    makeMove(available[Math.floor(Math.random() * available.length)], 'O');
+    return;
+  }
+
+  if (difficulty === 'medium') {
+    const winningMove = findImmediateMove('O');
+    const blockingMove = findImmediateMove('X');
+    const chosen = winningMove ?? blockingMove ??
+      available[Math.floor(Math.random() * available.length)];
+    makeMove(chosen, 'O');
+    return;
+  }
 
   let bestScore = -Infinity;
   let bestMoves = [];
@@ -234,6 +265,12 @@ function setMode(nextMode) {
 }
 
 cells.forEach((cell) => cell.addEventListener('click', handleClick));
+difficultySelect.addEventListener('change', () => {
+  difficulty = difficultySelect.value;
+  round += 1;
+  init();
+});
+
 btn1p.addEventListener('click', () => setMode('1p'));
 btn2p.addEventListener('click', () => setMode('2p'));
 
