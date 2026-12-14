@@ -1,3 +1,8 @@
+/**
+ * Regras do jogo, controle de turnos, placar e estratégia do computador.
+ * Comentários adicionais explicam as regras e decisões implementadas abaixo.
+ */
+
 const boardEl = document.getElementById('board');
 const cells = document.querySelectorAll('.cell');
 const statusEl = document.getElementById('status');
