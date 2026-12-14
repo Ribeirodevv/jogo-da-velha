@@ -1,6 +1,6 @@
 /**
  * Jogo da Velha — lógica, placar e inteligência artificial.
- * O computador usa Minimax com poda alfa-beta e prefere vitórias rápidas.
+ * A IA oferece níveis Fácil, Médio e Difícil (Minimax com poda alfa-beta).
  */
 
 const boardEl = document.getElementById('board');
