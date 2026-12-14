@@ -3,53 +3,86 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jogo da Velha</title>
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Jogue jogo da velha contra o computador ou com outra pessoa.">
+  <title>Jogo da Velha — Ribeiro Dev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="container">
-    <h1>Jogo da Velha</h1>
+  <main class="app-shell">
+    <header class="page-header">
+      <a class="brand" href="#" aria-label="Jogo da Velha, início">
+        <span class="brand-mark" aria-hidden="true">X<span>O</span></span>
+        <span>RIBEIRO<span class="brand-muted"> / PLAY</span></span>
+      </a>
+      <span class="eyebrow">CLÁSSICO • ESTRATÉGIA • DIVERSÃO</span>
+    </header>
 
-    <div class="modes">
-      <button id="btn1p" class="mode-btn active">1 Jogador (vs Computador)</button>
-      <button id="btn2p" class="mode-btn">2 Jogadores</button>
-    </div>
-
-    <div class="status" id="status">Vez de <span id="turn">X</span></div>
-
-    <div class="board" id="board">
-      <div class="cell" data-index="0"></div>
-      <div class="cell" data-index="1"></div>
-      <div class="cell" data-index="2"></div>
-      <div class="cell" data-index="3"></div>
-      <div class="cell" data-index="4"></div>
-      <div class="cell" data-index="5"></div>
-      <div class="cell" data-index="6"></div>
-      <div class="cell" data-index="7"></div>
-      <div class="cell" data-index="8"></div>
-    </div>
-
-    <div class="scoreboard">
-      <div class="score x">
-        <span class="label">Jogador X</span>
-        <span class="value" id="scoreX">0</span>
+    <section class="game-card" aria-labelledby="game-title">
+      <div class="intro">
+        <p class="eyebrow">UM JOGO DE CADA VEZ</p>
+        <h1 id="game-title">Jogo da <span>Velha.</span></h1>
+        <p class="subtitle">Escolha seu modo e descubra quem domina o tabuleiro.</p>
       </div>
-      <div class="score tie">
-        <span class="label">Empates</span>
-        <span class="value" id="scoreTie">0</span>
-      </div>
-      <div class="score o">
-        <span class="label" id="scoreOLabel">Computador O</span>
-        <span class="value" id="scoreO">0</span>
-      </div>
-    </div>
 
-    <div class="buttons">
-      <button id="btnReset" class="reset-btn">Reiniciar Placar</button>
-      <button id="btnNewGame" class="new-btn">Novo Jogo</button>
-    </div>
-  </div>
+      <div class="mode-switch" role="group" aria-label="Modo de jogo">
+        <button id="btn1p" class="mode-btn active" type="button" aria-pressed="true">Contra o computador</button>
+        <button id="btn2p" class="mode-btn" type="button" aria-pressed="false">Dois jogadores</button>
+      </div>
 
-  <script src="script.js"></script>
+      <div class="game-info">
+        <div class="turn-indicator" aria-live="polite" aria-atomic="true">
+          <span class="turn-dot" aria-hidden="true"></span>
+          <span id="status">Vez de <strong id="turn">X</strong></span>
+        </div>
+        <span class="round-label" id="roundLabel">PARTIDA 01</span>
+      </div>
+
+      <div class="board" id="board" role="group" aria-label="Tabuleiro do jogo da velha">
+        <button class="cell" type="button" data-index="0" aria-label="Casa 1, vazia"></button>
+        <button class="cell" type="button" data-index="1" aria-label="Casa 2, vazia"></button>
+        <button class="cell" type="button" data-index="2" aria-label="Casa 3, vazia"></button>
+        <button class="cell" type="button" data-index="3" aria-label="Casa 4, vazia"></button>
+        <button class="cell" type="button" data-index="4" aria-label="Casa 5, vazia"></button>
+        <button class="cell" type="button" data-index="5" aria-label="Casa 6, vazia"></button>
+        <button class="cell" type="button" data-index="6" aria-label="Casa 7, vazia"></button>
+        <button class="cell" type="button" data-index="7" aria-label="Casa 8, vazia"></button>
+        <button class="cell" type="button" data-index="8" aria-label="Casa 9, vazia"></button>
+      </div>
+
+      <section class="scoreboard" aria-label="Placar da partida">
+        <div class="score score-x">
+          <span class="score-symbol" aria-hidden="true">×</span>
+          <span class="score-name">Jogador X</span>
+          <strong class="score-value" id="scoreX">0</strong>
+        </div>
+        <div class="score score-tie">
+          <span class="score-symbol" aria-hidden="true">=</span>
+          <span class="score-name">Empates</span>
+          <strong class="score-value" id="scoreTie">0</strong>
+        </div>
+        <div class="score score-o">
+          <span class="score-symbol" aria-hidden="true">○</span>
+          <span class="score-name" id="scoreOLabel">Computador O</span>
+          <strong class="score-value" id="scoreO">0</strong>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button id="btnNewGame" class="btn btn-primary" type="button">Nova partida <span aria-hidden="true">↗</span></button>
+        <button id="btnReset" class="btn btn-quiet" type="button">Zerar placar</button>
+      </div>
+      <p class="keyboard-hint">Dica: você também pode navegar pelas casas usando a tecla Tab.</p>
+    </section>
+
+    <footer class="page-footer">
+      <span>FEITO PARA JOGAR.</span>
+      <span>HTML · CSS · JAVASCRIPT</span>
+    </footer>
+  </main>
 </body>
 </html>
